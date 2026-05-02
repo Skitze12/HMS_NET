@@ -1,0 +1,48 @@
+﻿@model RoomReady.Models.Room
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<h2>Delete</h2>
+
+<h3>Are you sure you want to delete this?</h3>
+<div>
+    <h4>Room</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.RoomNum)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RoomNum)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RoomStatu.StatusName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RoomStatu.StatusName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RoomType.Title)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RoomType.Title)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm()) {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-default" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

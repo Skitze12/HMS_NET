@@ -1,0 +1,42 @@
+﻿@model RoomReady.Models.Room
+
+@{
+    ViewBag.Title = "Details";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Room</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.RoomNum)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RoomNum)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RoomStatu.StatusName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RoomStatu.StatusName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.RoomType.Title)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.RoomType.Title)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

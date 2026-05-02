@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="cb8d2cbe331c402bbd0f8f9bb2a8833e" Name="Diagram1" ZoomLevel="47">
+        <EntityTypeShape EntityType="RoomReadyModel.Amenity" Width="1.5" PointX="3" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.Booking" Width="1.5" PointX="7.5" PointY="5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.Feedback" Width="1.5" PointX="9.75" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.Guest" Width="1.5" PointX="5.25" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.Payment" Width="1.5" PointX="9.75" PointY="7" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.Role" Width="1.5" PointX="0.75" PointY="5.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.Room" Width="1.5" PointX="5.25" PointY="12.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.RoomStatu" Width="1.5" PointX="3" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.RoomType" Width="1.5" PointX="3" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.ServiceOrder" Width="1.5" PointX="12.75" PointY="5.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.Service" Width="1.5" PointX="10.5" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="RoomReadyModel.User" Width="1.5" PointX="3" PointY="5.5" IsExpanded="true" />
+        <AssociationConnector Association="RoomReadyModel.FK__Bookings__GuestI__6C190EBB" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.FK__Bookings__RoomId__6D0D32F4" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.FK__Feedback__Bookin__7F2BE32F" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.FK__Payments__Bookin__797309D9" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.FK__ServiceOr__Booki__72C60C4A" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.FK__Guests__UserId__693CA210" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.FK__Users__RoleId__5AEE82B9" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.FK__Rooms__StatusId__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.FK__Rooms__TypeId__5FB337D6" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.FK__ServiceOr__Servi__73BA3083" ManuallyRouted="false" />
+        <AssociationConnector Association="RoomReadyModel.RoomAmenities" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
