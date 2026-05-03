@@ -53,10 +53,27 @@
             @Html.DisplayFor(modelItem => item.Room.RoomNum)
         </td>
         <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.Id }) |
-            @Html.ActionLink("Details", "Details", new { id=item.Id }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.Id })
-        </td>
+    @Html.ActionLink("Edit", "Edit", new { id = item.Id }, new { @class = "btn btn-sm btn-outline-primary" }) |
+    @Html.ActionLink("Details", "Details", new { id = item.Id }, new { @class = "btn btn-sm btn-outline-info" }) |
+
+    @if (item.BookingStatus == "Confirmed")
+    {
+        using (Html.BeginForm("CheckOut", "Bookings", new { id = item.Id }, FormMethod.Post, new { style = "display:inline;" }))
+        {
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to Check-Out this guest?');">
+                Check-Out
+            </button>
+        }
+    }
+    else
+    {
+        <span class="badge bg-secondary">Checked Out</span>
+    }
+    
+    @* Keep Delete only if you want to allow permanent removal of records *@
+    | @Html.ActionLink("Delete", "Delete", new { id = item.Id }, new { @class = "text-muted", style = "font-size: 0.85rem;" })
+</td>
     </tr>
 }
 

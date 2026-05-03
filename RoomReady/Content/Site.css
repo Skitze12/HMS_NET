@@ -1,20 +1,40 @@
-﻿/* Set padding to keep content from hitting the edges */
-.body-content {
-    margin-top: 15px;
-    padding-left: 15px;
-    padding-right: 15px;
+﻿/* Custom Hotel Colors */
+:root {
+    --hotel-gold: #c5a059;
+    --hotel-dark: #2c3e50;
 }
 
-/* Override the default bootstrap behavior where horizontal description lists 
-   will truncate terms that are too long to fit in the left column 
-*/
-.dl-horizontal dt {
-    white-space: normal;
+/* Make cards look like high-end dashboard elements */
+.card {
+    border: none;
+    border-radius: 12px;
+    transition: transform 0.2s ease;
 }
 
-/* Set width on the form input elements since they're 100% wide by default */
-input,
-select,
-textarea {
-    max-width: 280px;
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+/* Style the navigation bar */
+.navbar {
+    background-color: var(--hotel-dark) !important;
+    border-bottom: 3px solid var(--hotel-gold);
 }
+
+.navbar-brand {
+    font-weight: bold;
+    color: var(--hotel-gold) !important;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Buttons */
+.btn-primary {
+    background-color: var(--hotel-dark);
+    border-color: var(--hotel-dark);
+}
+
+    .btn-primary:hover {
+        background-color: var(--hotel-gold);
+        border-color: var(--hotel-gold);
+    }

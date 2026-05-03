@@ -1,66 +1,103 @@
 ﻿@model RoomReady.Models.Booking
 
 @{
-    ViewBag.Title = "Details";
+    ViewBag.Title = "Booking Invoice";
 }
 
-<h2>Details</h2>
-
-<div>
-    <h4>Booking</h4>
+<div class="container mt-4">
+    <h2>Booking Invoice - Room @Model.Room.RoomNum</h2>
     <hr />
-    <dl class="dl-horizontal">
-        <dt>
-            @Html.DisplayNameFor(model => model.CheckIn)
-        </dt>
 
-        <dd>
-            @Html.DisplayFor(model => model.CheckIn)
-        </dd>
+    <div class="row">
+        <!-- Guest and Stay Information -->
+        <div class="col-md-6">
+            <div class="card p-3 shadow-sm mb-3">
+                <h4>Stay Details</h4>
+                <dl class="dl-horizontal">
+                    <dt>Guest Name</dt>
+                    <dd>@Model.Guest.FullName</dd>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.CheckOut)
-        </dt>
+                    <dt>Status</dt>
+                    <dd>
+                        <span class="badge @(Model.BookingStatus == "Confirmed" ? "bg-success" : "bg-secondary")">
+                            @Model.BookingStatus
+                        </span>
+                    </dd>
 
-        <dd>
-            @Html.DisplayFor(model => model.CheckOut)
-        </dd>
+                    <dt>Check-In</dt>
+                    <dd>@Model.CheckIn.ToShortDateString()</dd>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.TotalAmount)
-        </dt>
+                    <dt>Check-Out</dt>
+                    <dd>@Model.CheckOut.ToShortDateString()</dd>
+                </dl>
+            </div>
+        </div>
 
-        <dd>
-            @Html.DisplayFor(model => model.TotalAmount)
-        </dd>
+        <!-- Billing Summary -->
+        <div class="col-md-6">
+            <div class="card p-3 shadow-sm mb-3 bg-light">
+                <h4>Billing Summary</h4>
+                <table class="table table-borderless">
+                    <tr>
+                        <td><strong>Room Charges:</strong></td>
+                        <td class="text-end">Rs. @ViewBag.RoomTotal</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Service Charges:</strong></td>
+                        <td class="text-end">Rs. @ViewBag.ServiceTotal</td>
+                    </tr>
+                    <tr class="border-top">
+                        <td><h4 class="mb-0">Grand Total:</h4></td>
+                        <td class="text-end"><h4 class="mb-0 text-primary">Rs. @ViewBag.GrandTotal</h4></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.BookingStatus)
-        </dt>
+    <!-- Service Orders Section -->
+    <div class="card p-3 shadow-sm mb-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h4 class="mb-0">Service Orders</h4>
+            @if (Model.BookingStatus == "Confirmed")
+            {
+                // This link will pass the current BookingId to the ServiceOrders Create page
+                @Html.ActionLink("Add Service", "Create", "ServiceOrders", new { bookingId = Model.Id }, new { @class = "btn btn-sm btn-success" })
+            }
+        </div>
 
-        <dd>
-            @Html.DisplayFor(model => model.BookingStatus)
-        </dd>
+        @if (Model.ServiceOrders != null && Model.ServiceOrders.Any())
+        {
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Service</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.ServiceOrders)
+                    {
+                        <tr>
+                            <td>@order.Service.ServiceName</td>
+                            <td>@order.Service.Price</td>
+                            <td>@order.Quantity</td>
+                            <td>@(order.Service.Price * order.Quantity)</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p class="text-muted">No services have been ordered for this stay.</p>
+        }
+    </div>
 
-        <dt>
-            @Html.DisplayNameFor(model => model.Guest.FullName)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Guest.FullName)
-        </dd>
-
-        <dt>
-            @Html.DisplayNameFor(model => model.Room.RoomNum)
-        </dt>
-
-        <dd>
-            @Html.DisplayFor(model => model.Room.RoomNum)
-        </dd>
-
-    </dl>
+    <p>
+        @Html.ActionLink("Edit Booking", "Edit", new { id = Model.Id }, new { @class = "btn btn-outline-primary" }) |
+        @Html.ActionLink("Back to List", "Index", null, new { @class = "btn btn-link" })
+    </p>
 </div>
-<p>
-    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
-    @Html.ActionLink("Back to List", "Index")
-</p>

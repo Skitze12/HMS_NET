@@ -33,9 +33,34 @@
         <dd>
             @Html.DisplayFor(model => model.RoomType.Title)
         </dd>
-
     </dl>
+
+    @* --- ADD THE NEW PART HERE --- *@
+    <hr />
+    <h4>Room Amenities</h4>
+    <div class="row mt-3">
+        <div class="col-md-10">
+            @if (Model.Amenities != null && Model.Amenities.Any())
+            {
+                <div class="d-flex flex-wrap">
+                    @foreach (var amenity in Model.Amenities)
+                    {
+                        <span class="label label-info" style="margin-right: 5px; padding: 5px; display: inline-block;">
+                            <i class="glyphicon glyphicon-star"></i> @amenity.Name
+                        </span>
+                    }
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No amenities assigned to this room.</p>
+            }
+        </div>
+    </div>
+    @* --- END OF NEW PART --- *@
+
 </div>
+
 <p>
     @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
     @Html.ActionLink("Back to List", "Index")

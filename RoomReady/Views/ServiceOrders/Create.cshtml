@@ -1,0 +1,50 @@
+﻿@model RoomReady.Models.ServiceOrder
+
+@{
+    ViewBag.Title = "Add Service";
+}
+
+<div class="container mt-4">
+    <h2>Add Service to Booking</h2>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal card p-4 shadow-sm mt-3" style="max-width: 500px;">
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            <!-- Hide the BookingId and OrderDate so the user doesn't have to mess with them -->
+            @Html.HiddenFor(model => model.BookingId)
+            @Html.HiddenFor(model => model.OrderDate)
+
+            <div class="form-group mb-3">
+                <label class="control-label fw-bold">Select Service</label>
+                <div>
+                    @Html.DropDownList("ServiceId", null, htmlAttributes: new { @class = "form-select" })
+                    @Html.ValidationMessageFor(model => model.ServiceId, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group mb-4">
+                <label class="control-label fw-bold">Quantity</label>
+                <div>
+                    @* Default the quantity to 1 to save the user a click *@
+                    @Html.EditorFor(model => model.Quantity, new { htmlAttributes = new { @class = "form-control", @Value = "1", @min = "1" } })
+                    @Html.ValidationMessageFor(model => model.Quantity, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="d-flex justify-content-between">
+                    @Html.ActionLink("Cancel", "Details", "Bookings", new { id = Model.BookingId }, new { @class = "btn btn-outline-secondary" })
+                    <input type="submit" value="Add Service" class="btn btn-success" />
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -28,7 +28,14 @@ namespace RoomReady.Controllers
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-            Room room = db.Rooms.Find(id);
+
+            // Use .Include(r => r.Amenities) directly
+            Room room = db.Rooms
+                .Include(r => r.RoomStatu)
+                .Include(r => r.RoomType)
+                .Include(r => r.Amenities)
+                .FirstOrDefault(r => r.Id == id);
+
             if (room == null)
             {
                 return HttpNotFound();
@@ -70,31 +77,63 @@ namespace RoomReady.Controllers
             {
                 return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
             }
-            Room room = db.Rooms.Find(id);
+
+            // Include Amenities so we know which ones are already checked
+            Room room = db.Rooms.Include(r => r.Amenities).FirstOrDefault(r => r.Id == id);
+
             if (room == null)
             {
                 return HttpNotFound();
             }
+
             ViewBag.StatusId = new SelectList(db.RoomStatus, "Id", "StatusName", room.StatusId);
             ViewBag.TypeId = new SelectList(db.RoomTypes, "Id", "Title", room.TypeId);
+
+            // Pass ALL amenities to the view so we can draw checkboxes
+            ViewBag.AllAmenities = db.Amenities.ToList();
+
             return View(room);
         }
 
         // POST: Rooms/Edit/5
-        // To protect from overposting attacks, enable the specific properties you want to bind to, for 
-        // more details see https://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit([Bind(Include = "Id,RoomNum,TypeId,StatusId")] Room room)
+        public ActionResult Edit([Bind(Include = "Id,RoomNum,TypeId,StatusId")] Room room, int[] selectedAmenities)
         {
             if (ModelState.IsValid)
             {
-                db.Entry(room).State = EntityState.Modified;
-                db.SaveChanges();
-                return RedirectToAction("Index");
+                // 1. Find the existing room in the database including its current amenities
+                var roomToUpdate = db.Rooms.Include(r => r.Amenities).FirstOrDefault(r => r.Id == room.Id);
+
+                if (roomToUpdate != null)
+                {
+                    // 2. Update basic properties
+                    roomToUpdate.RoomNum = room.RoomNum;
+                    roomToUpdate.TypeId = room.TypeId;
+                    roomToUpdate.StatusId = room.StatusId;
+
+                    // 3. Clear existing amenities and add the ones selected from checkboxes
+                    roomToUpdate.Amenities.Clear();
+                    if (selectedAmenities != null)
+                    {
+                        foreach (var amenityId in selectedAmenities)
+                        {
+                            var amenityToAdd = db.Amenities.Find(amenityId);
+                            if (amenityToAdd != null)
+                            {
+                                roomToUpdate.Amenities.Add(amenityToAdd);
+                            }
+                        }
+                    }
+
+                    db.SaveChanges();
+                    return RedirectToAction("Index");
+                }
             }
+
             ViewBag.StatusId = new SelectList(db.RoomStatus, "Id", "StatusName", room.StatusId);
             ViewBag.TypeId = new SelectList(db.RoomTypes, "Id", "Title", room.TypeId);
+            ViewBag.AllAmenities = db.Amenities.ToList();
             return View(room);
         }
 

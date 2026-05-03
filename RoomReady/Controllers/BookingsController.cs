@@ -25,8 +25,30 @@ namespace RoomReady.Controllers
         public ActionResult Details(int? id)
         {
             if (id == null) return new HttpStatusCodeResult(HttpStatusCode.BadRequest);
-            Booking booking = db.Bookings.Find(id);
+
+            // Include the connected data: Guest, Room, RoomType, and ServiceOrders
+            Booking booking = db.Bookings
+                .Include(b => b.Guest)
+                .Include(b => b.Room.RoomType)
+                .Include(b => b.ServiceOrders.Select(so => so.Service)) // Fetches the specific services ordered
+                .FirstOrDefault(b => b.Id == id);
+
             if (booking == null) return HttpNotFound();
+
+            // Calculate the costs dynamically for the invoice view
+            decimal serviceTotal = 0;
+            if (booking.ServiceOrders != null && booking.ServiceOrders.Any())
+            {
+                // By adding (so.Quantity ?? 1), we safely tell C# to use 1 if the quantity is ever null.
+                // This converts the math back into a strict, non-nullable decimal.
+                serviceTotal = booking.ServiceOrders.Sum(so => so.Service.Price * (so.Quantity ?? 1));
+            }
+
+            // Pass the calculated totals to the View
+            ViewBag.RoomTotal = booking.TotalAmount; // The base room cost we calculated during Create
+            ViewBag.ServiceTotal = serviceTotal;
+            ViewBag.GrandTotal = booking.TotalAmount + serviceTotal;
+
             return View(booking);
         }
 
@@ -34,10 +56,13 @@ namespace RoomReady.Controllers
         public ActionResult Create()
         {
             ViewBag.GuestId = new SelectList(db.Guests, "Id", "FullName");
-            ViewBag.RoomId = new SelectList(db.Rooms, "Id", "RoomNum");
+
+            // Only show rooms where StatusId is 1 (Available)
+            var availableRooms = db.Rooms.Where(r => r.StatusId == 1).ToList();
+            ViewBag.RoomId = new SelectList(availableRooms, "Id", "RoomNum");
+
             return View();
         }
-
         // POST: Bookings/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -152,6 +177,32 @@ namespace RoomReady.Controllers
             db.SaveChanges();
             return RedirectToAction("Index");
         }
+
+        // POST: Bookings/CheckOut/5
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public ActionResult CheckOut(int id)
+        {
+            Booking booking = db.Bookings.Find(id);
+            if (booking != null)
+            {
+                // 1. Update Room Status to Available (StatusId = 1)
+                var room = db.Rooms.Find(booking.RoomId);
+                if (room != null)
+                {
+                    room.StatusId = 1;
+                    db.Entry(room).State = EntityState.Modified;
+                }
+
+                // 2. Update Booking Status to prevent duplicate check-outs
+                booking.BookingStatus = "Checked-Out";
+                db.Entry(booking).State = EntityState.Modified;
+
+                db.SaveChanges();
+            }
+            return RedirectToAction("Index");
+        }
+
 
         protected override void Dispose(bool disposing)
         {

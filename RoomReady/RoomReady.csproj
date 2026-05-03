@@ -178,6 +178,7 @@
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\RoomsController.cs" />
     <Compile Include="Controllers\RoomTypesController.cs" />
+    <Compile Include="Controllers\ServiceOrdersController.cs" />
     <Compile Include="Controllers\ServicesController.cs" />
     <Compile Include="Controllers\UsersController.cs" />
     <Compile Include="Global.asax.cs">
@@ -345,6 +346,11 @@
     <Content Include="Views\Users\Details.cshtml" />
     <Content Include="Views\Users\Edit.cshtml" />
     <Content Include="Views\Users\Index.cshtml" />
+    <Content Include="Views\ServiceOrders\Create.cshtml" />
+    <Content Include="Views\ServiceOrders\Delete.cshtml" />
+    <Content Include="Views\ServiceOrders\Details.cshtml" />
+    <Content Include="Views\ServiceOrders\Edit.cshtml" />
+    <Content Include="Views\ServiceOrders\Index.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

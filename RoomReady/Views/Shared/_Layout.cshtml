@@ -3,31 +3,56 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@ViewBag.Title - My ASP.NET Application</title>
+    <title>@ViewBag.Title - RoomReady</title>
+
+    <!-- 1. FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
     @Styles.Render("~/Content/css")
     @Scripts.Render("~/bundles/modernizr")
+
+    <style>
+        /* Modern touch for the nav */
+        .navbar-brand {
+            font-weight: bold;
+        }
+
+        .nav-link i {
+            margin-right: 6px;
+            width: 20px;
+            text-align: center;
+        }
+
+        .body-content {
+            margin-top: 20px;
+        }
+    </style>
 </head>
 <body>
     <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
         <div class="container">
-            @Html.ActionLink("RoomReady", "Index", "Home", new { area = "" }, new { @class = "navbar-brand" })
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+                <i class="fas fa-hotel"></i> RoomReady
+            </a>
             <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
                     aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
-                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link" })</li>
+                    <!-- Home -->
+                    <li><a class="nav-link" href="@Url.Action("Index", "Home")"><i class="fas fa-home"></i> Home</a></li>
+
                     <!-- Core Management -->
-                    <li>@Html.ActionLink("Users", "Index", "Users", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Guests", "Index", "Guests", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Rooms", "Index", "Rooms", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Bookings", "Index", "Bookings", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li><a class="nav-link" href="@Url.Action("Index", "Bookings")"><i class="fas fa-calendar-check"></i> Bookings</a></li>
+                    <li><a class="nav-link" href="@Url.Action("Index", "Rooms")"><i class="fas fa-door-open"></i> Rooms</a></li>
+                    <li><a class="nav-link" href="@Url.Action("Index", "Guests")"><i class="fas fa-users"></i> Guests</a></li>
+                    <li><a class="nav-link" href="@Url.Action("Index", "Users")"><i class="fas fa-user-shield"></i> Staff</a></li>
 
                     <!-- Settings/Setup -->
-                    <li>@Html.ActionLink("Room Types", "Index", "RoomTypes", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Amenities", "Index", "Amenities", new { area = "" }, new { @class = "nav-link" })</li>
-                    <li>@Html.ActionLink("Services", "Index", "Services", new { area = "" }, new { @class = "nav-link" })</li>
+                    <li><a class="nav-link" href="@Url.Action("Index", "RoomTypes")"><i class="fas fa-bed"></i> Room Types</a></li>
+                    <li><a class="nav-link" href="@Url.Action("Index", "Amenities")"><i class="fas fa-concierge-bell"></i> Amenities</a></li>
+                    <li><a class="nav-link" href="@Url.Action("Index", "Services")"><i class="fas fa-utensils"></i> Services</a></li>
                 </ul>
             </div>
         </div>
@@ -36,7 +61,7 @@
         @RenderBody()
         <hr />
         <footer>
-            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+            <p>&copy; @DateTime.Now.Year - RoomReady Hotel Management System</p>
         </footer>
     </div>
 
